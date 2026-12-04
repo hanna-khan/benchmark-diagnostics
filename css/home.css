@@ -174,7 +174,7 @@ h3 { font-size: var(--step-h3); font-weight: 600; letter-spacing: -.01em; line-h
 .why-card:hover .why-icon { transform: translateY(-3px) rotate(-5deg) scale(1.05); }
 .why-card-lead { grid-row: span 2; padding: 1.5rem 1.6rem; color: var(--white); border-radius: var(--r-lg); background: linear-gradient(160deg, var(--navy-2), var(--ink)); border-color: transparent; gap: .75rem; }
 .why-card-lead h3 { margin-top: 0; font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 300; letter-spacing: -.03em; }
-.why-card-lead p { color: var(--on-dark); }
+.why-card-lead p { color: var(--on-dark); font-size: calc(.95rem * 1.5); line-height: 1.45; }
 .why-card-lead .why-icon { margin-bottom: .35rem; background: var(--white); }
 .why-card-lead { justify-content: flex-start; }
 .specialty-list { margin-top: 1.25rem; }

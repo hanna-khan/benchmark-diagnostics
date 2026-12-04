@@ -6,33 +6,24 @@
   /* ---- list: filter + search ---- */
   const blog = $("[data-blog]");
   if (blog) {
-    const cards = $$(".bl-card", blog), grid = $("[data-grid]", blog), chips = $$("[data-filter]", blog);
+    const cards = $$(".bl-card", blog), grid = $("[data-grid]", blog);
     const input = $("[data-search]", blog), count = $("[data-count]", blog), empty = $("[data-empty]", blog);
-    let cat = "all";
     const apply = () => {
       const q = input.value.trim().toLowerCase();
       let n = 0;
       cards.forEach(c => {
-        const ok = (cat === "all" || c.dataset.cat === cat) && (!q || c.dataset.text.includes(q));
+        const ok = !q || c.dataset.text.includes(q);
         c.hidden = !ok;
         if (ok) { n++; c.classList.add("is-in"); }
       });
-      if (cat === "all" && !q) grid.removeAttribute("data-filtered"); else grid.setAttribute("data-filtered", "");
-      const visible = cards.filter(c => !c.hidden);
-      // keep the featured layout on the first visible card only when unfiltered
+      if (!q) grid.removeAttribute("data-filtered"); else grid.setAttribute("data-filtered", "");
       cards.forEach(c => c.classList.remove("is-first"));
       count.textContent = n === 1 ? "Showing 1 article" : `Showing ${n} articles`;
       empty.hidden = n > 0;
     };
-    chips.forEach(b => b.addEventListener("click", () => {
-      cat = b.dataset.filter;
-      chips.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-      apply();
-    }));
     input.addEventListener("input", apply);
     $("[data-reset]", blog).addEventListener("click", () => {
-      input.value = ""; cat = "all";
-      chips.forEach(x => x.setAttribute("aria-pressed", String(x.dataset.filter === "all")));
+      input.value = "";
       apply();
     });
   }
