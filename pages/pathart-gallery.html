@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PathArt Gallery | Benchmark Diagnostics</title>
-    <meta name="description" content="Explore the Benchmark Diagnostics PathArt Gallery featuring curated pathology images, educational notes, categories, and related cases.">
+    <title>PathArt: Poetry of Patterns | Benchmark Diagnostics</title>
+    <meta name="description" content="PathArt: Poetry of Patterns. Microscopic pathology images that echo sculpture, architecture, nature, and the cosmos, with diagnoses and teaching notes from Benchmark Diagnostics.">
     <script>document.documentElement.classList.add("js");</script>
     <link rel="icon" href="../favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
                 <li><a href="../index.html" class="nav-link">Home</a></li>
                 <li><a href="about.html" class="nav-link">About</a></li>
                 <li><a href="services.html" class="nav-link">Services</a></li>
-                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="research.html" class="nav-link">Educational Resources</a></li>
                 <li><a href="pathart-gallery.html" class="nav-link active" aria-current="page">PathArt</a></li>
                 <li class="mobile-only"><a href="contact.html" class="nav-link">Contact</a></li>
             </ul>
@@ -44,45 +44,57 @@
         <div class="hero-content">
             <p class="kicker">PathArt Gallery</p>
             <h1 id="pa-title">
-                <span class="line"><span>The Art and Science</span></span>
-                <span class="line"><span>of Pathology</span></span>
+                <span class="line"><span>PathArt:</span></span>
+                <span class="line"><span>Poetry of Patterns</span></span>
             </h1>
-            <p class="hero-lead">Explore curated pathology images that educate, inspire, and highlight the beauty of microscopic detail.</p>
+            <p class="hero-lead pa-hero-quote">&ldquo;Why is there beauty in natural processes, and for whom? We have only been here for a very short time.&rdquo;</p>
             <div class="hero-actions">
                 <a href="#gallery" class="pill pill-solid" data-magnetic><span>Explore the Gallery</span></a>
-                <a href="#image-details" class="pill pill-ghost" data-magnetic><span>View Case Details</span></a>
+                <a href="#poetry-of-patterns" class="pill pill-ghost" data-magnetic><span>About PathArt</span></a>
             </div>
         </div>
         <div class="pa-stage" data-parallax aria-hidden="true">
             <div class="pa-orbit pa-orbit-1"></div><div class="pa-orbit pa-orbit-2"></div>
-            <div class="pa-lens"><img src="../assets/images/pathart/gallery-1.jpg" alt="" loading="eager"><i class="pa-scan"></i></div>
-            <figure class="pa-frame pf-1"><img src="../assets/images/pathart/gallery-3.jpg" alt="" loading="eager"></figure>
-            <figure class="pa-frame pf-2"><img src="../assets/images/pathart/gallery-4.jpg" alt="" loading="eager"></figure>
-            <figure class="pa-frame pf-3"><img src="../assets/images/pathart/totem-pole 1.jpg" alt="" loading="eager"></figure>
-            <figure class="pa-frame pf-4"><img src="../assets/images/pathart/gallery-2.jpg" alt="" loading="eager"></figure>
+            <div class="pa-lens"><img src="../assets/images/pathart/collection/netting.jpg" alt="" loading="eager"><i class="pa-scan"></i></div>
+            <figure class="pa-frame pf-1"><img src="../assets/images/pathart/collection/dense-galactic-core.jpg" alt="" loading="eager"></figure>
+            <figure class="pa-frame pf-2"><img src="../assets/images/pathart/collection/flowerface.jpg" alt="" loading="eager"></figure>
+            <figure class="pa-frame pf-3"><img src="../assets/images/pathart/collection/totem-pole.jpg" alt="" loading="eager"></figure>
+            <figure class="pa-frame pf-4"><img src="../assets/images/pathart/collection/intact-brick-wall.jpg" alt="" loading="eager"></figure>
             <span class="pa-dot d1"></span><span class="pa-dot d2"></span><span class="pa-dot d3"></span>
         </div>
     </div>
 </section>
 
-<section class="pathart-featured pa-featured" aria-labelledby="featured-title">
-    <div class="wrap pathart-featured-grid">
+<section id="poetry-of-patterns" class="pa-intro" aria-labelledby="intro-title">
+    <div class="wrap pa-intro-grid">
+        <div class="pa-intro-text" data-reveal>
+            <p class="kicker kicker-dark">Poetry of Patterns</p>
+            <h2 id="intro-title">The same principles, written twice</h2>
+            <p>Nature employs remarkable principles to build living and nonliving things: Fibonacci spirals, fractal branching, morphogenesis, symmetry, and self-organizing patterns.</p>
+            <p>Even more remarkable, the principles that shaped the inanimate universe were also used billions of years later, when life appeared.</p>
+        </div>
+        <figure class="pa-intro-figure" data-tilt data-reveal style="--d:.1s">
+            <img src="../assets/images/pathart/cezanne-mont-sainte-victoire.jpg" width="800" height="632" alt="Paul Cézanne's painting of Mont Sainte-Victoire, the landscape built from simple geometric planes of color." loading="lazy">
+            <figcaption>
+                <blockquote>&ldquo;Art is a harmony parallel with nature.&rdquo;</blockquote>
+                <cite>Paul Cézanne</cite>
+            </figcaption>
+        </figure>
+        <div class="pa-intro-note" data-reveal style="--d:.16s">
+            <h3>Geometry of Nature</h3>
+            <p>Cézanne famously remarked that you can see nature in terms of the cylinder, the sphere, and the cone. Rather than passively copying optical illusions of light like the Impressionists, he dissected subjects into fundamental geometric building blocks. Similarly, pathologists learn patterns in tissue to distinguish normal from abnormal.</p>
+        </div>
+    </div>
+</section>
+
+<section class="pathart-featured pa-featured" aria-label="Featured PathArt images">
+    <div class="wrap pathart-featured-grid pathart-featured-grid--solo">
         <div class="pathart-featured-image" data-tilt data-reveal>
             <button class="gallery-arrow gallery-arrow-left" type="button" aria-label="Previous featured image">‹</button>
-            <img src="../assets/images/pathart/featured-pathart.jpg" alt="Featured PathArt image showing psoriasiform dermatitis">
+            <img src="../assets/images/pathart/collection/totem-pole.jpg" alt="Verruca under the microscope, its columns of epidermis resembling carved totem poles.">
             <button class="gallery-arrow gallery-arrow-right" type="button" aria-label="Next featured image">›</button>
+            <button type="button" class="pa-featured-open pa-featured-caption" aria-label="Open featured image details"></button>
             <div class="gallery-dots" aria-label="Featured gallery position"></div>
-        </div>
-        <div class="pathart-featured-content" data-reveal style="--d:.1s">
-            <p class="kicker kicker-dark">Featured</p>
-            <h2 id="featured-title">Case 01</h2>
-            <p>A representative microscopic specimen highlighting tissue architecture and staining pattern.</p>
-            <ul class="pathart-meta-list">
-                <li><strong>Category:</strong> Inflammatory Dermatoses</li>
-                <li><strong>Stain:</strong> H&amp;E</li>
-                <li><strong>Magnification:</strong> 20x</li>
-            </ul>
-            <button type="button" class="pill pill-dark button" data-magnetic><span>View Details</span></button>
         </div>
     </div>
 </section>
@@ -92,15 +104,13 @@
         <div class="section-head" data-reveal>
             <p class="kicker kicker-dark">Collection</p>
             <h2 id="gallery-title">Browse the Gallery</h2>
-            <p class="section-sub">Filter by category, stain, or magnification, or search across the PathArt collection.</p>
+            <p class="section-sub">Pareidolia, geometry, and the almost unnoticed. Filter by category or search across the PathArt collection.</p>
         </div>
 
         <div class="gallery-controls" data-reveal>
             <select aria-label="Filter gallery by category"></select>
-            <select aria-label="Filter gallery by stain"></select>
-            <select aria-label="Filter gallery by magnification"></select>
             <div class="gallery-search">
-                <input type="search" placeholder="Search images..." aria-label="Search PathArt gallery">
+                <input type="search" placeholder="Search titles, diagnoses, descriptions..." aria-label="Search PathArt gallery">
             </div>
         </div>
 
@@ -115,67 +125,38 @@
 <section id="image-details" class="pathart-details pa-details" aria-labelledby="details-title">
     <div class="wrap">
         <div class="section-head" data-reveal>
-            <p class="kicker">Case study</p>
+            <p class="kicker">Under the scope</p>
             <h2 id="details-title">Image Details</h2>
-            <p class="section-sub pa-details-lead">Select a gallery image to review metadata, alternate views, and educational context.</p>
+            <p class="section-sub pa-details-lead">Select a gallery image to compare the micrograph with its echo in the wider world.</p>
         </div>
         <div class="pathart-details-grid">
             <div class="pathart-details-images" data-tilt data-reveal>
-                <div class="pathart-detail-main">
-                    <img src="../assets/images/pathart/gallery-1.jpg" alt="Detailed pathology image">
-                </div>
+                <figure class="pathart-detail-main">
+                    <img src="../assets/images/pathart/collection/totem-pole.jpg" alt="Verruca under the microscope, its columns of epidermis resembling carved totem poles.">
+                    <figcaption>Under the microscope</figcaption>
+                </figure>
                 <div class="pathart-thumbnails"></div>
             </div>
             <div class="pathart-details-content" data-reveal style="--d:.1s">
-                <h2>Case 01</h2>
-                <div class="pathart-education-text"><p class="pa-case-summary">Educational notes for the selected case appear here.</p></div>
+                <p class="kicker pa-detail-plate">Plate 01</p>
+                <h2>Totem Pole</h2>
+                <p class="pa-detail-tagline">Mastery of a Molecular Smith</p>
                 <dl class="pathart-detail-list">
-                    <div><dt>Category</dt><dd>Inflammatory Dermatoses</dd></div>
-                    <div><dt>Stain</dt><dd>H&amp;E</dd></div>
-                    <div><dt>Magnification</dt><dd>20x</dd></div>
-                    <div><dt>Case Type</dt><dd>Biopsy</dd></div>
-                    <div><dt>Case ID</dt><dd>BD-CASE-001</dd></div>
-                    <div><dt>Date Acquired</dt><dd>May 12, 2024</dd></div>
+                    <div><dt>Diagnosis / Label</dt><dd data-field="diagnosis">Verruca</dd></div>
+                    <div><dt>Category</dt><dd data-field="category">Pareidolia (Cultural, Mystical)</dd></div>
                 </dl>
-                <div class="learning-points">
-                    <p class="kicker kicker-dark">Learning focus</p>
-                    <ul></ul>
+                <div class="pathart-education-text"><p class="pa-case-summary">Histopathology is, in many ways, both a science and a visual art.</p></div>
+                <div class="learning-points" hidden>
+                    <p class="kicker">Lesson</p>
+                    <p></p>
                 </div>
                 <div class="pathart-detail-actions">
-                    <a href="../assets/images/pathart/gallery-1.jpg" class="pill pill-solid" target="_blank" rel="noopener noreferrer"><span>View Full Size</span></a>
-                    <a href="../assets/images/pathart/gallery-1.jpg" class="pill pill-ghost" download><span>Download Image</span></a>
+                    <a href="../assets/images/pathart/collection/totem-pole.jpg" class="pill pill-solid" target="_blank" rel="noopener noreferrer" data-image-action><span>View Full Size</span></a>
+                    <a href="../assets/images/pathart/collection/totem-pole.jpg" class="pill pill-ghost" download data-image-action><span>Download Image</span></a>
+                    <a href="#" class="pill pill-ghost pa-related-link" hidden><span>Related reading</span></a>
                 </div>
             </div>
         </div>
-    </div>
-</section>
-
-<section class="pathart-education pa-education" aria-labelledby="edu-title">
-    <div class="wrap">
-        <div class="section-head" data-reveal>
-            <p class="kicker kicker-dark">Education</p>
-            <h2 id="edu-title">Educational Notes</h2>
-            <p class="section-sub">PathArt supports visual learning through specimen architecture, staining patterns, and pattern recognition.</p>
-        </div>
-        <div class="pathart-learning-grid">
-            <article class="pathart-learning-card" data-tilt data-reveal>
-                <h3>Specimen Context</h3>
-                <p>Review the PathArt collection in context with specimen architecture.</p>
-            </article>
-            <article class="pathart-learning-card" data-tilt data-reveal style="--d:.08s">
-                <h3>Staining Patterns</h3>
-                <p>Compare staining context and tissue distribution across related images.</p>
-            </article>
-            <article class="pathart-learning-card" data-tilt data-reveal style="--d:.16s">
-                <h3>Visual Recognition</h3>
-                <p>Identify repeating visual structures and tissue patterns under the microscope.</p>
-            </article>
-            <article class="pathart-learning-card" data-tilt data-reveal style="--d:.24s">
-                <h3>Educational Reference</h3>
-                <p>Use these images as visual references for continued study and teaching.</p>
-            </article>
-        </div>
-        <p class="pathart-learning-callout" data-reveal>These notes are intended for educational purposes and to support visual learning in pathology.</p>
     </div>
 </section>
 

@@ -1,304 +1,249 @@
-const createCroppedDetailViews = image => [
-    { label: 'Full View', image, zoom: 1, position: 'center' },
-    { label: 'Close-Up', image, zoom: 1.55, position: 'center' },
-    { label: 'Detail View', image, zoom: 2, position: '60% 40%' },
-    { label: 'Alternate View', image, zoom: 1.4, position: '35% 60%' }
-];
+const COLLECTION = '../assets/images/pathart/collection/';
 
-const createRealDetailViews = images => images.map((image, index) => ({
-    label: `Detail View ${index + 1}`,
-    image,
-    zoom: 1,
-    position: 'center'
-}));
-
+// Content source: "PathArt: Poetry of Patterns" brief. Ordered by display order.
 const pathartCases = [
     {
-        id: 'pathart-001',
-        caseNumber: 'Case 01',
-        title: 'Psoriasiform Dermatitis',
-        pathArtTitle: 'Psoriasiform Dermatitis',
-        description: 'Microscopic H&E section highlighting psoriasiform tissue architecture and characteristic inflammatory changes.',
-        category: 'Inflammatory Dermatoses',
-        stain: 'H&E',
-        magnification: '20x',
-        caseType: 'Biopsy',
-        caseId: 'BD-CASE-001',
-        dateAcquired: 'May 12, 2024',
-        mainImage: '../assets/images/pathart/detail-main.png',
-        detailViews: createRealDetailViews(['../assets/images/pathart/detail-1.png', '../assets/images/pathart/detail-2.png', '../assets/images/pathart/detail-3.png', '../assets/images/pathart/detail-4.png']),
-        alt: 'Microscopic H&E image from Case 01 demonstrating psoriasiform tissue architecture.',
-        featured: true
-    },
-    {
-        id: 'pathart-002',
-        caseNumber: 'Case 02',
-        title: 'Neoplastic Tissue Study',
-        pathArtTitle: 'Neoplastic Tissue Study',
-        description: 'Microscopic H&E section presenting cellular organization and tissue contrast for neutral diagnostic review.',
-        category: 'Neoplastic Lesions',
-        stain: 'H&E',
-        magnification: '40x',
-        caseType: 'Excision',
-        caseId: 'BD-CASE-002',
-        dateAcquired: 'Jun 8, 2024',
-        mainImage: '../assets/images/pathart/gallery-2.jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/gallery-2.jpg'),
-        alt: 'Microscopic H&E image from Case 02 showing neoplastic tissue organization.',
-        featured: true
-    },
-    {
-        id: 'pathart-003',
-        caseNumber: 'Case 03',
-        title: 'Podiatric Pathology Study',
-        pathArtTitle: 'Podiatric Pathology Study',
-        description: 'Microscopic H&E section highlighting tissue architecture in a podiatric pathology specimen.',
-        category: 'Podiatric Pathology',
-        stain: 'H&E',
-        magnification: '20x',
-        caseType: 'Specimen',
-        caseId: 'BD-CASE-003',
-        dateAcquired: 'Jul 19, 2024',
-        mainImage: '../assets/images/pathart/gallery-3.jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/gallery-3.jpg'),
-        alt: 'Microscopic H&E image from Case 03 showing podiatric tissue architecture.',
-        featured: true
-    },
-    {
-        id: 'pathart-004',
-        caseNumber: 'Case 04',
-        title: 'Infectious Disease Histology',
-        pathArtTitle: 'Infectious Disease Histology',
-        description: 'Microscopic H&E section showing tissue pattern and structural context for infectious disease review.',
-        category: 'Infectious Diseases',
-        stain: 'H&E',
-        magnification: '40x',
-        caseType: 'Biopsy',
-        caseId: 'BD-CASE-004',
-        dateAcquired: 'Aug 2, 2024',
-        mainImage: '../assets/images/pathart/gallery-4.jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/gallery-4.jpg'),
-        alt: 'Microscopic H&E image from Case 04 showing infectious disease tissue pattern.',
-        featured: true
-    },
-    {
-        id: 'pathart-005',
-        caseNumber: 'Case 05',
-        title: 'Diagnostic Histopathology Study',
-        pathArtTitle: 'Diagnostic Histopathology Study',
-        description: 'Microscopic section presenting tissue structure and staining detail for broad educational comparison.',
-        category: 'Other Conditions',
-        stain: 'H&E',
-        magnification: '20x',
-        caseType: 'Specimen',
-        caseId: 'BD-CASE-005',
-        dateAcquired: 'Sep 14, 2024',
-        mainImage: '../assets/images/pathart/gallery-5.png',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/gallery-5.png'),
-        alt: 'Microscopic H&E image from Case 05 showing diagnostic tissue architecture.'
-    },
-    {
-        id: 'pathart-006',
-        caseNumber: 'Case 06',
-        title: 'Microscopic Tissue Architecture',
-        pathArtTitle: 'Microscopic Tissue Architecture',
-        description: 'Microscopic section selected for neutral review of tissue organization and pattern recognition.',
-        category: 'Inflammatory Dermatoses',
-        stain: 'H&E',
-        magnification: '40x',
-        caseType: 'Biopsy',
-        caseId: 'BD-CASE-006',
-        dateAcquired: 'Oct 20, 2024',
-        mainImage: '../assets/images/pathart/gallery-6.jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/gallery-6.jpg'),
-        alt: 'Microscopic H&E image from Case 06 showing tissue architecture.'
-    },
-    {
-        id: 'pathart-007',
-        caseNumber: 'Case 07',
-        title: 'Microscopic Tissue Contrast',
-        pathArtTitle: 'Microscopic Tissue Contrast',
-        description: 'Microscopic section emphasizing architectural cues and contrast within a tissue specimen.',
-        category: 'Neoplastic Lesions',
-        stain: 'H&E',
-        magnification: '20x',
-        caseType: 'Excision',
-        caseId: 'BD-CASE-007',
-        dateAcquired: 'Nov 7, 2024',
-        mainImage: '../assets/images/pathart/gallery-7.jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/gallery-7.jpg'),
-        alt: 'Microscopic H&E image from Case 07 showing tissue contrast.'
-    },
-    {
-        id: 'pathart-008',
-        caseNumber: 'Case 08',
-        title: 'Comparative Tissue Study',
-        pathArtTitle: 'Comparative Tissue Study',
-        description: 'Microscopic section supporting comparative review of tissue organization and specimen detail.',
-        category: 'Podiatric Pathology',
-        stain: 'H&E',
-        magnification: '40x',
-        caseType: 'Specimen',
-        caseId: 'BD-CASE-008',
-        dateAcquired: 'Dec 2, 2024',
-        mainImage: '../assets/images/pathart/gallery-8.jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/gallery-8.jpg'),
-        alt: 'Microscopic H&E image from Case 08 showing comparative tissue organization.'
-    },
-    {
-        id: 'pathart-009',
-        caseNumber: 'Case 09',
-        title: 'Tissue Pattern Study',
-        pathArtTitle: 'Tissue Pattern Study',
-        description: 'Microscopic section presenting tissue pattern and section interpretation for educational review.',
-        category: 'Infectious Diseases',
-        stain: 'H&E',
-        magnification: '20x',
-        caseType: 'Biopsy',
-        caseId: 'BD-CASE-009',
-        dateAcquired: 'Jan 16, 2025',
-        mainImage: '../assets/images/pathart/gallery-9.jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/gallery-9.jpg'),
-        alt: 'Microscopic H&E image from Case 09 showing tissue pattern.'
-    },
-    {
-        id: 'pathart-010',
-        caseNumber: 'Case 10',
-        title: 'Tissue Architecture Study',
-        pathArtTitle: 'Tissue Architecture Study',
-        description: 'Microscopic section illustrating structural patterns for broader pathology comparison.',
-        category: 'Other Conditions',
-        stain: 'H&E',
-        magnification: '40x',
-        caseType: 'Specimen',
-        caseId: 'BD-CASE-010',
-        dateAcquired: 'Feb 11, 2025',
-        mainImage: '../assets/images/pathart/gallery-10.jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/gallery-10.jpg'),
-        alt: 'Microscopic H&E image from Case 10 showing tissue architecture.'
-    },
-    {
-        id: 'pathart-011',
-        caseNumber: 'Case 11',
-        title: 'Pattern Arcade',
-        pathArtTitle: 'Pattern Arcade',
-        description: 'PathArt microscopy study focused on repeating visual structure and tissue pattern.',
-        category: 'PathArt Collection',
-        stain: 'Not specified',
-        magnification: 'Not specified',
-        caseType: 'PathArt specimen',
-        caseId: 'PA-CASE-011',
-        dateAcquired: 'Not specified',
-        mainImage: '../assets/images/pathart/pattern-arcade.jpg',
-        detailViews: createRealDetailViews(['../assets/images/pathart/pattern-arcade.jpg', '../assets/images/pathart/pattern-arcade 1.jpg', '../assets/images/pathart/pattern-arcade.jpg', '../assets/images/pathart/pattern-arcade 1.jpg']),
-        alt: 'PathArt microscopy image titled Pattern Arcade.'
-    },
-    {
-        id: 'pathart-012',
-        caseNumber: 'Case 12',
-        title: 'Fat Necrosis Pattern',
-        pathArtTitle: 'Fat Necrosis Pattern',
-        description: 'PathArt microscopy study presenting a distinctive tissue pattern for visual and educational review.',
-        category: 'PathArt Collection',
-        stain: 'Not specified',
-        magnification: 'Not specified',
-        caseType: 'PathArt specimen',
-        caseId: 'PA-CASE-012',
-        dateAcquired: 'Not specified',
-        mainImage: '../assets/images/pathart/pattern-fat-nec 1.jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/pattern-fat-nec 1.jpg'),
-        alt: 'PathArt microscopy image titled Fat Necrosis Pattern.'
-    },
-    {
-        id: 'pathart-013',
-        caseNumber: 'Case 13',
-        title: 'Rubber Ducky',
-        pathArtTitle: 'Rubber Ducky',
-        description: 'PathArt microscopy image with a distinctive visual form presented as part of the collection.',
-        category: 'PathArt Collection',
-        stain: 'Not specified',
-        magnification: 'Not specified',
-        caseType: 'PathArt specimen',
-        caseId: 'PA-CASE-013',
-        dateAcquired: 'Not specified',
-        mainImage: '../assets/images/pathart/rubber ducky 1.jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/rubber ducky 1.jpg'),
-        alt: 'PathArt microscopy image titled Rubber Ducky.'
-    },
-    {
-        id: 'pathart-014',
-        caseNumber: 'Case 14',
+        id: 'totem-pole',
+        order: 1,
         title: 'Totem Pole',
-        pathArtTitle: 'Totem Pole',
-        description: 'PathArt microscopy study pairing two views of the same visually distinctive specimen.',
-        category: 'PathArt Collection',
-        stain: 'Not specified',
-        magnification: 'Not specified',
-        caseType: 'PathArt specimen',
-        caseId: 'PA-CASE-014',
-        dateAcquired: 'Not specified',
-        mainImage: '../assets/images/pathart/totem-pole .jpg',
-        detailViews: createCroppedDetailViews('../assets/images/pathart/totem-pole .jpg'),
-        alt: 'PathArt microscopy image titled Totem Pole.'
-    }
-];
+        caption: 'Mastery of a Molecular Smith',
+        diagnosis: 'Verruca',
+        description: [
+            'Histopathology is, in many ways, both a science and a visual art. Beneath the objective language of diagnosis lies a deeply human process of pattern recognition. The microscope does not merely reveal disease; sometimes it reveals unexpected echoes of sculpture, architecture, and culture.',
+            'In this piece, the master carver is not a woodsmith but a molecular smith: the human papillomavirus (HPV).'
+        ],
+        category: 'Pareidolia (Cultural, Mystical)',
+        image: `${COLLECTION}totem-pole.jpg`,
+        alt: 'Verruca under the microscope, its columns of epidermis resembling carved totem poles.',
+        compare: [{ image: `${COLLECTION}totem-pole-compare-1.jpg`, label: 'Carved totem poles' }],
+        link: { href: 'blog-totem-poles-under-the-scope.html', label: 'Read: Totem Poles Under the Scope' },
+        featured: true
+    },
+    {
+        id: 'dilapidated-wall',
+        order: 2,
+        title: 'Dilapidated Wall',
+        caption: 'Ruins',
+        diagnosis: 'Wood splinter',
+        description: [
+            'A biopsy of a finger-prick injury reveals a wood splinter with degenerating plant cells and fractured cellular architecture. The orderly arrangement of the cells, interrupted by irregular cracks and gaps, resembles a dilapidated wall unearthed at an archaeological excavation site.',
+            'Beyond causing physical injury, wood splinters may introduce environmental fungi, occasionally resulting in infections such as phaeohyphomycosis or sporotrichosis.'
+        ],
+        lesson: 'The microscope doesn\'t just reveal disease; sometimes it reveals unexpected echoes of other professions and pursuits.',
+        category: 'Pareidolia (Archaeological, Botanical)',
+        image: `${COLLECTION}dilapidated-wall.jpg`,
+        alt: 'Wood splinter with rows of degenerating plant cells interrupted by cracks, resembling an old wall.',
+        compare: [{ image: `${COLLECTION}dilapidated-wall-compare-1.jpg`, label: 'Weathered brick wall' }],
+        featured: true
+    },
+    {
+        id: 'reluctant-ducky',
+        order: 3,
+        title: 'Reluctant Ducky',
+        caption: 'Move forward or go back',
+        diagnosis: 'Fragmented biopsy of a keratosis',
+        description: ['Sometimes, the pathologist has no idea which way the process is moving, progressing or regressing.'],
+        category: 'Pareidolia (Animal)',
+        image: `${COLLECTION}reluctant-ducky.jpg`,
+        alt: 'Fragment of a keratosis biopsy shaped like a duck looking back over its shoulder.',
+        compare: [
+            { image: `${COLLECTION}reluctant-ducky-compare-1.jpg`, label: 'Duck silhouette' },
+            { image: `${COLLECTION}reluctant-ducky-compare-2.jpg`, label: 'Goose sketch' }
+        ]
+    },
+    {
+        id: 'netting',
+        order: 4,
+        title: 'Netting',
+        diagnosis: 'Tangential section of epidermis and papillary dermis',
+        description: ['Tangential sections can cause diagnostic difficulty and can produce unexpected delightful patterns.'],
+        category: 'Geometric, Reticular',
+        image: `${COLLECTION}netting.jpg`,
+        alt: 'Tangential section of epidermis forming a net-like pattern of rounded papillae.',
+        compare: [
+            { image: `${COLLECTION}netting-compare-1.jpg`, label: 'Bubbles' },
+            { image: `${COLLECTION}netting-compare-2.jpg`, label: 'Honeycomb' },
+            { image: `${COLLECTION}netting-compare-3.jpg`, label: 'Graphene' }
+        ],
+        featured: true
+    },
+    {
+        id: 'lace',
+        order: 5,
+        title: 'Lace',
+        diagnosis: 'Fat necrosis',
+        description: ['Traumatized fat cells (lipocytes or adipocytes) release fat in the interstitium, which is cleaned up by macrophages called foamy histiocytes.'],
+        category: 'Pareidolia (Reticular)',
+        image: `${COLLECTION}lace.jpg`,
+        alt: 'Fat necrosis with empty fat spaces outlined by foamy histiocytes, resembling lace.',
+        compare: [
+            { image: `${COLLECTION}lace-compare-1.jpg`, label: 'Lace mesh' },
+            { image: `${COLLECTION}lace-compare-2.jpg`, label: 'Net fabric' },
+            { image: `${COLLECTION}lace-compare-3.jpg`, label: 'Crochet net' }
+        ]
+    },
+    {
+        id: 'sailboat',
+        order: 6,
+        title: 'Sailboat',
+        caption: 'Sailing Through a Microscopic Sea',
+        diagnosis: 'Inflammatory crust (scab)',
+        description: ['A familiar feature of a healing skin wound—something we occasionally peel off, only to regret exposing the tender surface beneath. When submitted for microscopic examination, these crusty fragments may float in the specimen bottle like little sailboats. A bumpy ride with the laboratory courier may bring their brief voyage to an end, sending them to the bottom of the bottle. Yet, under the microscope, one seems ready to sail again.'],
+        category: 'Pareidolia (Object)',
+        image: `${COLLECTION}sailboat.jpg`,
+        alt: 'Fragment of inflammatory crust shaped like a small sailboat.',
+        compare: [{ image: `${COLLECTION}sailboat-compare-1.jpg`, label: 'Sailboat illustration' }]
+    },
+    {
+        id: 'flowerface',
+        order: 7,
+        title: 'Flowerface',
+        diagnosis: 'Colon, CEA stain',
+        description: ['Suspended, monotonous colonic glands resemble patterned water lilies, though their rosetted appearance is more like daisies.'],
+        category: 'Pareidolia (Floral, Botany)',
+        image: `${COLLECTION}flowerface.jpg`,
+        alt: 'Cross-sectioned colonic glands with CEA stain forming rosettes like a field of daisies.',
+        compare: [{ image: `${COLLECTION}flowerface-compare-1.jpg`, label: 'Daisies' }]
+    },
+    {
+        id: 'dense-galactic-core',
+        order: 8,
+        title: 'Dense Galactic Core',
+        diagnosis: 'Dermatophytoma, PAS',
+        description: ['The two prominent, concentric circular structures at the bottom, plus one partially seen on the side—especially the larger, brightly glowing sphere encased in a dark ring—resemble massive elliptical galaxies or gravitational lensing arcs surrounded by dark dust lanes.'],
+        category: 'Pareidolia (Space)',
+        image: `${COLLECTION}dense-galactic-core.jpg`,
+        alt: 'PAS-stained dermatophytoma with glowing circular structures ringed in dark, like galaxies.',
+        compare: [{ image: `${COLLECTION}dense-galactic-core-compare-1.jpg`, label: 'Elliptical galaxies and lensing arcs' }],
+        featured: true
+    },
+    {
+        id: 'racemose-lymphatic',
+        order: 9,
+        title: 'Racemose Lymphatic',
+        diagnosis: 'Dermal nevus with lymphatic access',
+        description: ['Melanocytes in benign nevi (a redundant term) can access lymphatics and find a home in a subcapsular lymph node without implying aggression. This nest, though, seems to enjoy a bit of fun along the way to its second home.'],
+        lesson: 'The botryose nest appears to be held together by fibrous tissue. Are they packaged like this in the dermis, or is the wrapping a prerequisite for lymphatic access? Part of the packaging appears to be attached to the lymphatic valve.',
+        category: 'Pareidolia (Biological process, Botany)',
+        image: `${COLLECTION}racemose-lymphatic.jpg`,
+        alt: 'Grape-like nest of nevus cells inside a dermal lymphatic channel.',
+        compare: [{ image: `${COLLECTION}racemose-lymphatic-compare-1.jpg`, label: 'Bunch of grapes' }]
+    },
+    {
+        id: 'intact-brick-wall',
+        order: 10,
+        title: 'Intact Brick Wall',
+        caption: 'Every single brick of this pink brick wall has its own peephole.',
+        diagnosis: 'Hypertrophic stratum corneum',
+        description: [
+            'A tangential section through hyperkeratotic stratum corneum (thick acral skin or a callosity) with compacted, anucleate corneocyte columns (orthokeratotic plugs) filling the surface dermatoglyphic furrows, separated by pale, less-compacted parakeratotic or hydrated basket-weave clefts along the papillary ridges.',
+            'The structure has three components:'
+        ],
+        points: [
+            '<strong>Polygonal pink “bricks”:</strong> cross-cut columns of dense, eosinophilic, laminated orthokeratin corresponding to the epidermal ridges/cristae.',
+            '<strong>Pale white septa:</strong> the intervening zones of looser, refractive keratin overlying the dermal papillae, creating a natural grid.',
+            '<strong>Concentric “eyes”:</strong> cross-sectioned acrosyringia (intraepidermal eccrine sweat ducts) spiraling straight up through the thick corneal layer—each with a crisp central lumen and concentric periductal keratin cuff.'
+        ],
+        lesson: 'Tangential sections are worth studying; they unveil hidden clues!',
+        category: 'Pareidolia (Structure)',
+        image: `${COLLECTION}intact-brick-wall.jpg`,
+        alt: 'Tangential section of thick stratum corneum forming pink polygonal bricks, each with a small central duct.',
+        compare: [{ image: `${COLLECTION}intact-brick-wall-compare-1.jpg`, label: 'Stone wall' }]
+    },
+    {
+        id: 'shield',
+        order: 11,
+        title: 'Shield',
+        diagnosis: 'Keratin whorl',
+        description: ['The shield-shaped keratin whorl represents its actual function of shielding the body surface from exogenous harm.'],
+        category: 'Mimetic (Déjà pareidolia)',
+        image: `${COLLECTION}shield.jpg`,
+        alt: 'Shield-shaped keratin whorl with layered purple keratin.',
+        compare: [{ image: `${COLLECTION}shield-compare-1.jpg`, label: 'The whorl as a shield' }]
+    },
+    {
+        id: 'arborization',
+        order: 12,
+        title: 'Arborization',
+        caption: 'Where Nothing Was Meant to Show',
+        diagnosis: 'Rearranged mounting medium at the slide edge',
+        description: ['At the periphery of a microscopic slide, the mounting medium has rearranged itself into delicate, branching patterns reminiscent of winter twigs. Neither biological nor pathological, these formations are incidental artifacts of slide preparation. Yet their graceful arrangement invites a moment of artistic distraction.'],
+        lesson: 'Artistic Distraction — Even where there is nothing to diagnose, there may be something to admire.',
+        category: 'Almost Unnoticed',
+        image: `${COLLECTION}arborization.jpg`,
+        alt: 'Mounting medium at the slide edge forming branching, twig-like patterns.',
+        compare: [{ image: `${COLLECTION}arborization-2.jpg`, label: 'Alternate view' }]
+    },
+    // Images supplied without notes yet; replace each with a full entry once titled.
+    ...Array.from({ length: 16 }, (_, index) => {
+        const number = String(index + 1).padStart(2, '0');
+        return {
+            id: `untitled-${number}`,
+            order: 13 + index,
+            title: `Untitled ${number}`,
+            diagnosis: 'Notes coming soon',
+            description: ['Title, diagnosis, and notes for this image are coming soon.'],
+            category: 'Untitled',
+            image: `${COLLECTION}untitled/pathart-untitled-${number}.jpg`,
+            alt: `Untitled PathArt micrograph ${number}.`,
+            compare: []
+        };
+    })
+].map(item => ({ ...item, plate: `Plate ${String(item.order).padStart(2, '0')}`, group: item.category.replace(/\s*\(.*$/, '').split(',')[0] }));
 
 document.addEventListener('DOMContentLoaded', () => {
     const galleryGrid = document.querySelector('.gallery-grid');
     const loadMoreButton = document.querySelector('.section-action .button, .section-action .pill');
     const categorySelect = document.querySelector('.gallery-controls select[aria-label="Filter gallery by category"]');
-    const stainSelect = document.querySelector('.gallery-controls select[aria-label="Filter gallery by stain"]');
-    const magnificationSelect = document.querySelector('.gallery-controls select[aria-label="Filter gallery by magnification"]');
     const searchInput = document.querySelector('.gallery-search input');
     const featuredImage = document.querySelector('.pathart-featured-image img');
-    const featuredTitle = document.querySelector('.pathart-featured-content h2');
-    const featuredDescription = document.querySelector('.pathart-featured-content > p:not(.kicker)');
-    const featuredMetaList = document.querySelectorAll('.pathart-meta-list li');
+    const featuredCaption = document.querySelector('.pa-featured-caption');
     const featuredDotsContainer = document.querySelector('.gallery-dots');
     const featuredPrevButton = document.querySelector('.gallery-arrow-left');
     const featuredNextButton = document.querySelector('.gallery-arrow-right');
-    const featuredDetailsButton = document.querySelector('.pathart-featured-content .button, .pathart-featured-content .pill');
     const detailMainImage = document.querySelector('.pathart-detail-main img');
+    const detailViewLabel = document.querySelector('.pathart-detail-main figcaption');
+    const detailPlate = document.querySelector('.pa-detail-plate');
+    const detailTagline = document.querySelector('.pa-detail-tagline');
     const detailTitle = document.querySelector('.pathart-details-content > h2');
-    const detailTextFields = document.querySelectorAll('.pathart-detail-list dd');
+    const detailDiagnosis = document.querySelector('[data-field="diagnosis"]');
+    const detailCategory = document.querySelector('[data-field="category"]');
     const detailThumbnailContainer = document.querySelector('.pathart-thumbnails');
-    const detailActions = document.querySelectorAll('.pathart-detail-actions a');
-    const educationText = document.querySelector('.pathart-education-text p');
-    const learningPointsList = document.querySelector('.learning-points ul');
+    const detailActions = document.querySelectorAll('.pathart-detail-actions a[data-image-action]');
+    const detailLink = document.querySelector('.pa-related-link');
+    const educationText = document.querySelector('.pathart-education-text');
+    const lessonBox = document.querySelector('.learning-points');
+    const lessonText = document.querySelector('.learning-points p:not(.kicker)');
     const setButtonLabel = (button, label) => {
         if (!button) return;
         const span = button.querySelector('span');
         if (span) span.textContent = label;
         else button.textContent = label;
     };
-    const placeholder = 'Not specified';
+    const INITIAL_COUNT = 6;
     const state = {
         filteredItems: [...pathartCases],
-        visibleCount: 5,
         isGalleryExpanded: false,
-        featuredIndex: 0,
-        activeItemId: null
+        featuredIndex: 0
     };
 
-    const text = value => value || placeholder;
-    const getFeaturedItems = () => pathartCases.filter(item => item.featured).slice(0, 4);
+    const getFeaturedItems = () => pathartCases.filter(item => item.featured);
+    const openFeatured = () => updateSelectedCase(getFeaturedItems()[state.featuredIndex]);
 
     const updateFeaturedCarousel = () => {
         const featuredItems = getFeaturedItems();
         const item = featuredItems[state.featuredIndex];
-        if (!item) return;
+        if (!item || !featuredImage) return;
 
-        featuredImage.src = item.mainImage;
+        featuredImage.src = item.image;
         featuredImage.alt = item.alt;
-        featuredTitle.textContent = item.pathArtTitle;
-        featuredDescription.textContent = `${item.caseNumber} · ${item.description}`;
-        featuredMetaList[0].innerHTML = `<strong>Category:</strong> ${text(item.category)}`;
-        featuredMetaList[1].innerHTML = `<strong>Stain:</strong> ${text(item.stain)}`;
-        featuredMetaList[2].innerHTML = `<strong>Magnification:</strong> ${text(item.magnification)}`;
-        featuredDetailsButton.dataset.featuredId = item.id;
+        if (featuredCaption) {
+            featuredCaption.innerHTML = `<span>${item.plate} · ${item.diagnosis}</span><strong>${item.title}</strong>`;
+        }
 
+        if (!featuredDotsContainer) return;
         featuredDotsContainer.innerHTML = featuredItems.map((featuredItem, index) => `
-            <button type="button" class="gallery-dot ${index === state.featuredIndex ? 'active' : ''}" aria-label="View ${featuredItem.caseNumber}: ${featuredItem.pathArtTitle}" data-feature-index="${index}"></button>
+            <button type="button" class="gallery-dot ${index === state.featuredIndex ? 'active' : ''}" aria-label="Show ${featuredItem.title}" data-feature-index="${index}"></button>
         `).join('');
 
         featuredDotsContainer.querySelectorAll('.gallery-dot').forEach(dot => {
@@ -312,59 +257,61 @@ document.addEventListener('DOMContentLoaded', () => {
     const updateDetailView = item => {
         if (!item) return;
 
-        state.activeItemId = item.id;
-        const detailViews = item.detailViews;
-        const applyDetailView = view => {
+        const views = [
+            { label: 'Under the microscope', image: item.image, alt: item.alt, fit: 'cover' },
+            ...item.compare.map(view => ({ label: view.label, image: view.image, alt: `${view.label}, for comparison with ${item.title}.`, fit: 'contain' }))
+        ];
+        const applyView = view => {
             detailMainImage.src = view.image;
-            detailMainImage.alt = `${view.label} of ${item.pathArtTitle}`;
-            detailMainImage.style.objectFit = view.zoom === 1 ? 'contain' : 'cover';
-            detailMainImage.style.objectPosition = view.position;
-            detailMainImage.style.transform = `scale(${view.zoom})`;
-            detailMainImage.style.transformOrigin = view.position;
+            detailMainImage.alt = view.alt;
+            detailMainImage.style.objectFit = view.fit;
+            if (detailViewLabel) detailViewLabel.textContent = view.label;
+            detailActions.forEach(action => {
+                action.href = view.image;
+                if (action.hasAttribute('download')) action.setAttribute('download', `${item.id}.jpg`);
+            });
         };
 
-        applyDetailView({
-            label: 'Full View',
-            image: item.mainImage,
-            zoom: 1,
-            position: 'center'
-        });
-        detailTitle.textContent = `${item.pathArtTitle} - ${item.caseNumber}`;
+        applyView(views[0]);
+        if (detailPlate) detailPlate.textContent = item.plate;
+        if (detailTagline) {
+            detailTagline.hidden = !item.caption;
+            detailTagline.textContent = item.caption || '';
+        }
+        detailTitle.textContent = item.title;
+        if (detailDiagnosis) detailDiagnosis.textContent = item.diagnosis;
+        if (detailCategory) detailCategory.textContent = item.category;
 
-        [item.category, item.stain, item.magnification, item.caseType, item.caseId, item.dateAcquired]
-            .map(text)
-            .forEach((value, index) => {
-                if (detailTextFields[index]) detailTextFields[index].textContent = value;
-            });
+        if (educationText) {
+            educationText.innerHTML = item.description.map(paragraph => `<p class="pa-case-summary">${paragraph}</p>`).join('') +
+                (item.points ? `<ul class="pa-case-points">${item.points.map(point => `<li>${point}</li>`).join('')}</ul>` : '');
+        }
+        if (lessonBox) {
+            lessonBox.hidden = !item.lesson;
+            if (lessonText) lessonText.textContent = item.lesson || '';
+        }
+        if (detailLink) {
+            detailLink.hidden = !item.link;
+            if (item.link) {
+                detailLink.href = item.link.href;
+                setButtonLabel(detailLink, item.link.label);
+            }
+        }
 
-        detailActions.forEach(action => {
-            action.href = item.mainImage;
-            action.setAttribute('aria-label', `${action.hasAttribute('download') ? 'Download' : 'View full size for'} ${item.pathArtTitle}`);
-            if (action.hasAttribute('download')) action.setAttribute('download', item.pathArtTitle);
-        });
-
-        detailThumbnailContainer.innerHTML = detailViews.map((view, index) => `
-            <button type="button" class="detail-thumbnail-button ${index === 0 ? 'active' : ''}" data-detail-index="${index}" aria-label="View ${view.label} of ${item.pathArtTitle}">
-                <img src="${view.image}" alt="${view.label} of ${item.pathArtTitle}." style="object-fit: ${view.zoom === 1 ? 'contain' : 'cover'}; object-position: ${view.position}; transform: scale(${view.zoom}); transform-origin: ${view.position};" />
+        detailThumbnailContainer.hidden = views.length < 2;
+        detailThumbnailContainer.innerHTML = views.map((view, index) => `
+            <button type="button" class="detail-thumbnail-button ${index === 0 ? 'active' : ''}" data-detail-index="${index}" aria-label="Show ${view.label}" title="${view.label}">
+                <img src="${view.image}" alt="" loading="lazy" style="object-fit: ${view.fit};" />
             </button>
         `).join('');
 
         detailThumbnailContainer.querySelectorAll('.detail-thumbnail-button').forEach(button => {
             button.addEventListener('click', () => {
-                applyDetailView(detailViews[Number(button.dataset.detailIndex)]);
+                applyView(views[Number(button.dataset.detailIndex)]);
                 detailThumbnailContainer.querySelectorAll('.detail-thumbnail-button')
                     .forEach(innerButton => innerButton.classList.toggle('active', innerButton === button));
             });
         });
-
-        if (educationText) educationText.textContent = item.description;
-        if (learningPointsList) {
-            learningPointsList.innerHTML = [
-                `Review ${item.category.toLowerCase()} in context with specimen architecture.`,
-                `Compare the ${item.stain} staining context and tissue distribution.`,
-                'Use the image as an educational visual reference.'
-            ].map(point => `<li>${point}</li>`).join('');
-        }
     };
 
     const updateSelectedCase = item => {
@@ -381,10 +328,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         galleryGrid.innerHTML = state.filteredItems.map((item, index) => `
-            <article class="gallery-card ${index >= state.visibleCount && !state.isGalleryExpanded ? 'gallery-card-hidden' : ''} ${index >= state.visibleCount && state.isGalleryExpanded ? 'gallery-card-revealed' : ''}" tabindex="0" role="button" aria-label="Open ${item.caseNumber}: ${item.pathArtTitle} details" data-gallery-id="${item.id}">
-                <img src="${item.mainImage}" alt="${item.alt}" />
-                <h3>${item.pathArtTitle}</h3>
-                <p>${item.caseNumber} · ${item.category}</p>
+            <article class="gallery-card ${index >= INITIAL_COUNT && !state.isGalleryExpanded ? 'gallery-card-hidden' : ''} ${index >= INITIAL_COUNT && state.isGalleryExpanded ? 'gallery-card-revealed' : ''}" tabindex="0" role="button" aria-label="Open ${item.title} details" data-gallery-id="${item.id}">
+                <img src="${item.image}" alt="${item.alt}" loading="lazy" />
+                <h3>${item.title}</h3>
+                <p>${item.plate} · ${item.diagnosis}</p>
             </article>
         `).join('');
 
@@ -402,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        const hasHiddenItems = state.filteredItems.length > state.visibleCount;
+        const hasHiddenItems = state.filteredItems.length > INITIAL_COUNT;
         if (loadMoreButton) {
             loadMoreButton.style.display = hasHiddenItems ? 'inline-flex' : 'none';
             setButtonLabel(loadMoreButton, state.isGalleryExpanded ? 'Show Less' : 'View Full Gallery');
@@ -411,27 +358,20 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const populateFilterOptions = () => {
-        const options = (values, label) => ['all', ...new Set(values)].map(value => `<option value="${value}">${value === 'all' ? label : value}</option>`).join('');
-        categorySelect.innerHTML = options(pathartCases.map(item => item.category), 'All Categories');
-        stainSelect.innerHTML = options(pathartCases.map(item => item.stain), 'All Stains');
-        magnificationSelect.innerHTML = options(pathartCases.map(item => item.magnification), 'All Magnifications');
+        const groups = [...new Set(pathartCases.map(item => item.group))];
+        categorySelect.innerHTML = ['<option value="all">All Categories</option>', ...groups.map(group => `<option value="${group}">${group}</option>`)].join('');
     };
 
     const applyFilters = () => {
         const category = categorySelect.value;
-        const stain = stainSelect.value;
-        const magnification = magnificationSelect.value;
         const search = searchInput.value.trim().toLowerCase();
 
         state.filteredItems = pathartCases.filter(item => {
-            const searchableText = [item.title, item.pathArtTitle, item.caseNumber, item.category, item.description].join(' ').toLowerCase();
-            return (category === 'all' || item.category === category) &&
-                (stain === 'all' || item.stain === stain) &&
-                (magnification === 'all' || item.magnification === magnification) &&
+            const searchableText = [item.title, item.caption, item.diagnosis, item.category, item.lesson, ...item.description].join(' ').toLowerCase();
+            return (category === 'all' || item.group === category) &&
                 (!search || searchableText.includes(search));
         });
 
-        state.visibleCount = 5;
         state.isGalleryExpanded = false;
         renderGallery();
     };
@@ -442,10 +382,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!state.isGalleryExpanded) document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    featuredDetailsButton?.addEventListener('click', () => {
-        const item = pathartCases.find(entry => entry.id === featuredDetailsButton.dataset.featuredId);
-        if (item) updateSelectedCase(item);
-    });
+    featuredImage?.addEventListener('click', openFeatured);
+    document.querySelector('.pa-featured-open')?.addEventListener('click', openFeatured);
 
     featuredPrevButton?.addEventListener('click', () => {
         const featuredItems = getFeaturedItems();
@@ -459,11 +397,9 @@ document.addEventListener('DOMContentLoaded', () => {
         updateFeaturedCarousel();
     });
 
-    if (categorySelect && stainSelect && magnificationSelect && searchInput) {
+    if (categorySelect && searchInput) {
         populateFilterOptions();
         categorySelect.addEventListener('change', applyFilters);
-        stainSelect.addEventListener('change', applyFilters);
-        magnificationSelect.addEventListener('change', applyFilters);
         searchInput.addEventListener('input', applyFilters);
     }
     updateFeaturedCarousel();
