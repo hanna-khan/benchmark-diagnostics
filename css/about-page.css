@@ -51,7 +51,7 @@
 /* Leadership — compact 2-up cards (no stretched empty middle while bios are short) */
 .lead { padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--paper); border-radius: 0; }
 .lead h2 { color: var(--text); max-width: 14ch; }
-.lead-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+.lead-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; align-items: start; }
 .lead-profile {
     --rx: 0; --ry: 0;
     position: relative;
@@ -125,7 +125,24 @@
 .lead-bio { margin-top: .15rem; color: var(--muted); font-size: .92rem; line-height: 1.5; }
 .lead-bio p { margin: 0; }
 .lead-bio p + p { margin-top: .55rem; }
-.lead-bio[data-bio] p:only-child { font-style: italic; color: rgba(85, 105, 122, .85); }
+.lead-bio .lead-bio-pending { font-style: italic; color: rgba(85, 105, 122, .85); }
+/* Long bios: clamp to ~5 lines with a Read more toggle (set up in about.js) */
+.lead-bio.is-clampable { overflow: hidden; transition: max-height .5s var(--ease); }
+.lead-bio.is-clampable:not(.is-open) {
+    max-height: calc(1.5em * 5);
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+            mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+.lead-more {
+    margin-top: .15rem; padding: 0;
+    border: 0; background: none;
+    color: var(--brand); font: inherit; font-size: .86rem; font-weight: 600;
+    cursor: pointer;
+}
+.lead-more::after { content: " \2193"; }
+.lead-more[aria-expanded="true"]::after { content: " \2191"; }
+.lead-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lead-more:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
 
 /* Research */
 .rx { position: relative; padding-block: clamp(5rem, 10vw, 9rem); background: var(--navy); color: var(--white); overflow: hidden; }

@@ -38,6 +38,23 @@
         el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", 0); el.style.setProperty("--ry", 0); });
     });
 
+    /* Leadership bios: clamp long ones behind a Read more toggle */
+    $$(".lead-bio[data-bio]").forEach((bio, i) => {
+        bio.classList.add("is-clampable");
+        if (bio.scrollHeight <= bio.clientHeight + 4) { bio.classList.remove("is-clampable"); return; }
+        bio.id = bio.id || `lead-bio-${i}`;
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "lead-more"; btn.textContent = "Read more";
+        btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", bio.id);
+        bio.after(btn);
+        btn.addEventListener("click", () => {
+            const open = !bio.classList.contains("is-open");
+            bio.style.maxHeight = open ? bio.scrollHeight + "px" : "";
+            bio.classList.toggle("is-open", open);
+            btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Read less" : "Read more";
+        });
+    });
+
     /* Soft leadership hover tone (Web Audio; skipped for reduced motion / coarse pointers) */
     if (fine && !reduce && typeof AudioContext !== "undefined") {
         let ctx;
