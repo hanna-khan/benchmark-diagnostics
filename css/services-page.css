@@ -17,14 +17,14 @@
 .stack-wrap { --rx: 0; --ry: 0; position: relative; display: grid; gap: 1.5rem; justify-items: center; }
 .stack { transform-style: preserve-3d; position: relative; width: min(100%, 30rem); aspect-ratio: 1; perspective: 1400px; }
 
-.slice { position: absolute; left: 10%; top: 20%; width: 80%; height: 56%; border-radius: 18px; overflow: hidden; border: 1px solid rgba(91, 134, 232, .45);
+.slice { position: absolute; left: 10%; top: 30%; width: 80%; height: 56%; border-radius: 18px; overflow: hidden; border: 1px solid rgba(91, 134, 232, .45);
     box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 40px 60px -20px rgba(0, 0, 0, .7);
     transform: rotateX(calc(56deg + var(--rx) * 1deg)) rotateZ(calc(-24deg + var(--ry) * 1deg)) translateZ(calc(var(--i) * var(--gap, 70px) + var(--lift, 0px)));
     transition: transform .8s var(--ease), border-color .4s; animation: bob 7s ease-in-out infinite; animation-delay: calc(var(--i) * -1.6s); }
 .slice img { width: 100%; height: 100%; object-fit: cover; opacity: .82; }
 .slice::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 45%, rgba(7, 20, 51, .35)); }
-.stack-wrap:hover .slice, .stack-wrap:focus-within .slice { --gap: 105px; }
-.stack-wrap[data-lift="0"] .slice:nth-child(1), .stack-wrap[data-lift="1"] .slice:nth-child(2), .stack-wrap[data-lift="2"] .slice:nth-child(3) { --lift: 40px; border-color: var(--cyan); }
+.stack-wrap:hover .slice, .stack-wrap:focus-within .slice { --gap: 90px; }
+.stack-wrap[data-lift="0"] .slice:nth-child(1), .stack-wrap[data-lift="1"] .slice:nth-child(2), .stack-wrap[data-lift="2"] .slice:nth-child(3), .stack-wrap[data-lift="3"] .slice:nth-child(4) { --lift: 40px; border-color: var(--cyan); }
 @keyframes bob { 50% { translate: 0 -10px; } }
 .stack-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 .stack-legend a { display: inline-flex; gap: .6rem; align-items: center; padding: .55rem 1rem; border: 1px solid var(--line-dark); border-radius: 999px; font-size: .88rem; font-weight: 600; text-decoration: none; color: var(--on-dark); transition: background .3s, color .3s, border-color .3s, transform .3s var(--ease); }

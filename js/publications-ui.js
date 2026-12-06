@@ -9,7 +9,7 @@
     <div class="pb-body"><span class="pb-cat">${esc(p.catLabel)}</span><h3>${esc(p.title)}</h3><p class="pb-venue">${esc(p.venue)}</p>
     ${p.tags.length ? `<ul class="pb-tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}<span class="pb-go">View publication</span></div></a>`;
 
-  document.querySelectorAll('[data-art]').forEach((el, i) => { el.innerHTML = window.PubArt.svg({ n: 90 + i, cat: el.dataset.art, catLabel: el.dataset.art }); });
+  document.querySelectorAll('[data-art]').forEach((el, i) => { el.innerHTML = window.PubArt.svg({ n: +el.dataset.seed || 90 + i, cat: el.dataset.art, catLabel: el.dataset.art }); });
 
   /* ---------- library (research page) ---------- */
   const root = $("#pubs-root");
@@ -19,12 +19,12 @@
     const cats = [...new Map(D.map((p) => [p.cat, p.catLabel])).entries()];
     const num = (c) => D.filter((p) => p.cat === c).length;
     topicSel.innerHTML = `<option value="all">All topics (${D.length})</option>` + cats.map(([k, l]) => `<option value="${k}">${esc(l)} (${num(k)})</option>`).join("");
-    const types = [["all", "All"], ["Journal Publication", "Journal"], ["Conference Presentation", "Conference"]];
+    const types = [["all", "All"], ["Journal Publication", "Journal"], ["Conference Presentation", "Conference"], ["insights", "Original Insights"]];
     typeBox.innerHTML = types.map(([k, l], i) => `<button type="button" data-type="${k}" aria-pressed="${i === 0}">${l}</button>`).join("");
     let cat = "all", type = "all", shown = 9;
     const list = () => {
       const n = (q.value || "").trim().toLowerCase();
-      let r = D.filter((p) => (cat === "all" || p.cat === cat) && (type === "all" || p.type === type) && (!n || [p.title, p.venue, p.year, p.catLabel, p.abstract, p.tags.join(" ")].join(" ").toLowerCase().includes(n)));
+      let r = D.filter((p) => (cat === "all" || p.cat === cat) && (type === "all" || (type === "insights" ? p.insight : p.type === type)) && (!n || [p.title, p.venue, p.year, p.catLabel, p.abstract, p.tags.join(" ")].join(" ").toLowerCase().includes(n)));
       const dir = sort.value === "old" ? 1 : -1;
       r = r.slice().sort((a, b) => dir * ((a.sortYear || 0) - (b.sortYear || 0)) || a.n - b.n);
       return r;

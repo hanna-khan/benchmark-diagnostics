@@ -64,6 +64,8 @@ window.PUBLICATIONS = [
  },
  {
   "id": "acrosyringeal-cornoid-lamellae-adjacent-to-superficially-invasiv",
+  "image": "../assets/images/publications/pub-03-peoddn.jpg",
+  "imageAlt": "H&E section showing acrosyringeal cornoid lamellae beside a superficially invasive squamous cell carcinoma",
   "title": "Acrosyringeal Cornoid Lamellae Adjacent to Superficially Invasive Squamous Cell Carcinoma: True Porokeratotic Eccrine Ostial and Dermal Duct Nevus or an Epiphenomenon?",
   "venue": "63rd Annual Meeting of The American Society of Dermatopathology (ASDP)",
   "year": 2026,
@@ -95,6 +97,8 @@ window.PUBLICATIONS = [
  },
  {
   "id": "deep-fungal-infection-of-chondrodermatitis-nodularis-helices",
+  "image": "../assets/images/publications/pub-04-deep-fungal-pas.jpg",
+  "imageAlt": "PAS stain highlighting fungal organisms within chondrodermatitis nodularis helicis",
   "title": "Deep Fungal Infection of Chondrodermatitis Nodularis Helices",
   "venue": "63rd Annual Meeting of The American Society of Dermatopathology (ASDP)",
   "year": 2026,
@@ -119,6 +123,8 @@ window.PUBLICATIONS = [
  },
  {
   "id": "touton-like-giant-cells-in-a-conventional-melanocytic-nevus-a-di",
+  "image": "../assets/images/publications/pub-05-touton-giant-cells.jpg",
+  "imageAlt": "H&E section of a melanocytic nevus containing Touton-like giant cells",
   "title": "Touton-Like Giant Cells in a Conventional Melanocytic Nevus: A Diagnostic Pitfall",
   "venue": "63rd Annual Meeting of The American Society of Dermatopathology (ASDP)",
   "year": 2026,
@@ -149,6 +155,8 @@ window.PUBLICATIONS = [
  },
  {
   "id": "verrucous-xanthoma-of-the-proximal-nail-fold-with-subungual-exte",
+  "image": "../assets/images/publications/pub-06-subungual-verrucous-xanthoma.jpg",
+  "imageAlt": "Low-power H&E view of a verrucous xanthoma of the proximal nail fold",
   "title": "Verrucous Xanthoma of the Proximal Nail Fold With Subungual Extension: A Rare Mimic of Nail-Unit Squamous Neoplasia",
   "venue": "63rd Annual Meeting of The American Society of Dermatopathology (ASDP)",
   "year": 2026,
@@ -180,6 +188,8 @@ window.PUBLICATIONS = [
  },
  {
   "id": "squamous-eccrine-ductal-carcinoma-of-the-forehead-with-perineura",
+  "image": "../assets/images/publications/pub-07-squamous-eccrine-ductal-carcinoma.jpg",
+  "imageAlt": "H&E section of squamous eccrine ductal carcinoma arising from the acrosyringium",
   "title": "Squamous Eccrine Ductal Carcinoma of the Forehead With Perineural Invasion: Diagnostic Pitfalls and Multidisciplinary Management",
   "venue": "63rd Annual Meeting of The American Society of Dermatopathology (ASDP)",
   "year": 2026,
@@ -384,6 +394,7 @@ window.PUBLICATIONS = [
  },
  {
   "id": "malignant-melanoma-arising-in-a-prolific-nevus-sebaceus-with-col",
+  "insight": true,
   "image": "../assets/images/research/featured-article-2.jpg",
   "imageAlt": "Low-power H&E view of a nevus sebaceus with trichoblastoma and malignant melanoma",
   "title": "Malignant Melanoma Arising in a Prolific Nevus Sebaceus with Colonization of Trichoblastoma",
@@ -539,6 +550,7 @@ window.PUBLICATIONS = [
  },
  {
   "id": "hair-follicle-bulb-region-a-potential-nidus-for-the-formation-of",
+  "insight": true,
   "image": "../assets/images/research/featured-article-1.jpg",
   "imageAlt": "H&E section of a hair bulb with an eosinophilic osteocalcific deposit at its base",
   "title": "Hair Follicle Bulb Region: A Potential Nidus for the Formation of Osteoma Cutis",
@@ -573,6 +585,7 @@ window.PUBLICATIONS = [
  },
  {
   "id": "clear-cell-acanthoma-a-review-of-clinical-and-histologic-variant",
+  "insight": true,
   "image": "../assets/images/research/featured-article-3.jpg",
   "imageAlt": "H&E section of a clear cell acanthoma with sharply demarcated pale epidermal acanthosis",
   "title": "Clear Cell Acanthoma: A Review of Clinical and Histologic Variants",
@@ -1283,6 +1296,7 @@ window.PUBLICATIONS = [
  },
  {
   "id": "cutaneous-strongyloides-stercoralis-infection-an-unusual-present",
+  "insight": true,
   "title": "Cutaneous Strongyloides Stercoralis Infection: An Unusual Presentation",
   "venue": "J Am Acad Dermatol. 2003 Aug; 49(2 Suppl Case Reports): S157-60",
   "year": 2003,
@@ -1347,6 +1361,7 @@ window.PUBLICATIONS = [
  },
  {
   "id": "immunoglobulin-a-associated-lymphocytic-vasculopathy-a-clinicopa",
+  "insight": true,
   "title": "Immunoglobulin A-associated lymphocytic vasculopathy: a clinicopathologic study of eight patients",
   "venue": "J Cutan Pathol 2002 Nov;29(10):596-601",
   "year": 2002,
