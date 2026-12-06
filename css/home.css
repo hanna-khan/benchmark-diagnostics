@@ -406,9 +406,10 @@ a.resource:hover .arrow { background: var(--cyan); border-color: var(--cyan); co
 @media (max-width: 1100px) { .hb { grid-template-columns: 1fr; } .hb-stage { min-height: 24rem; } .hb-item.is-active { transform: none; } }
 @media (max-width: 640px) {
     .hb-stage { display: none; }
-    .hb-item { grid-template-columns: 5.2rem minmax(0, 1fr); padding: .9rem; }
+    .hb-item { grid-template-columns: 5.2rem minmax(0, 1fr); gap: 1rem; padding: .9rem; }
     .hb-num, .hb-item .arrow { display: none; }
-    .hb-thumb { display: block; width: 5.2rem; height: 5.2rem; border-radius: var(--r-sm); object-fit: cover; }
+    .hb-item > div { grid-column: 2; grid-row: 1; }
+    .hb-thumb { display: block; grid-column: 1; grid-row: 1; width: 5.2rem; height: 5.2rem; border-radius: var(--r-sm); object-fit: cover; }
     .hb-item.is-active::before { transform: scaleY(0); }
 }
 

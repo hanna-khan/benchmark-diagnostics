@@ -5,7 +5,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const when = (p) => [p.month, p.year].filter(Boolean).join(" ") || "";
   const cardHTML = (p, i) => `<a class="pb-card" style="--d:${Math.min(i, 8) * 0.05}s" href="publication.html?id=${encodeURIComponent(p.id)}">
-    <div class="pb-art">${window.PubArt.svg(p)}<span class="pb-badge">${p.type === "Conference Presentation" ? "Conference" : "Journal"}</span>${p.year ? `<span class="pb-year">${p.year}</span>` : ""}</div>
+    <div class="pb-art">${window.PubArt.media(p)}<span class="pb-badge">${p.type === "Conference Presentation" ? "Conference" : "Journal"}</span>${p.year ? `<span class="pb-year">${p.year}</span>` : ""}</div>
     <div class="pb-body"><span class="pb-cat">${esc(p.catLabel)}</span><h3>${esc(p.title)}</h3><p class="pb-venue">${esc(p.venue)}</p>
     ${p.tags.length ? `<ul class="pb-tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}<span class="pb-go">View publication</span></div></a>`;
 
@@ -59,7 +59,8 @@
     $("#pub-crumb").textContent = p.catLabel;
     $("#pub-lead").textContent = p.venue + (when(p) && !p.venue.includes(String(p.year)) ? " · " + when(p) : "");
     $("#pub-meta").innerHTML = [p.type, p.year || "Year not listed", p.author, `${p.reading} min read`].map((t) => `<li>${esc(t)}</li>`).join("");
-    $("#pub-art").innerHTML = window.PubArt.svg(p);
+    $("#pub-art").innerHTML = window.PubArt.media(p);
+    if (p.image) $("#pub-art").removeAttribute("role");
     const cite = `Usmani A. ${p.title.replace(/[.?]$/, (m) => m)}${/[.?]$/.test(p.title) ? "" : "."} ${p.type === "Conference Presentation" ? "Presented at: " : ""}${p.venue}${when(p) && !p.venue.includes(String(p.year)) ? ", " + when(p) : ""}.${p.doi ? " doi:" + p.doi : ""}`;
     const multi = p.sections.length > 1;
     const secs = (multi ? p.sections.map((s, i) => ({ id: "s" + (i + 1), h: s.heading })) : [{ id: "abstract", h: "Abstract" }]).concat( [{ id: "details", h: "Publication details" }, { id: "cite", h: "Cite this work" }]);

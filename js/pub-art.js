@@ -60,5 +60,11 @@
     }
     return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylised ${p.catLabel} histology illustration"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient><filter id="${id}f" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${p.n}"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter><radialGradient id="${id}v" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a1250" stop-opacity=".28"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#${id}g)"/><g filter="url(#${id}f)">${s}</g><rect width="${W}" height="${H}" fill="url(#${id}v)"/></svg>`;
   }
-  window.PubArt = { svg: art };
+  /* Real microphotograph when the publication has one, otherwise the generated art. */
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function media(p) {
+    if (!p.image) return art(p);
+    return `<img class="pub-photo" src="${esc(encodeURI(p.image))}" alt="${esc(p.imageAlt || p.title + " microphotograph")}" loading="lazy" decoding="async">`;
+  }
+  window.PubArt = { svg: art, media };
 })();

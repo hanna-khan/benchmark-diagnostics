@@ -384,6 +384,8 @@ window.PUBLICATIONS = [
  },
  {
   "id": "malignant-melanoma-arising-in-a-prolific-nevus-sebaceus-with-col",
+  "image": "../assets/images/research/featured-article-2.jpg",
+  "imageAlt": "Low-power H&E view of a nevus sebaceus with trichoblastoma and malignant melanoma",
   "title": "Malignant Melanoma Arising in a Prolific Nevus Sebaceus with Colonization of Trichoblastoma",
   "venue": "Am J Dermatopathol. 2023 Mar 1;45(3):196-200",
   "year": 2023,
@@ -537,6 +539,8 @@ window.PUBLICATIONS = [
  },
  {
   "id": "hair-follicle-bulb-region-a-potential-nidus-for-the-formation-of",
+  "image": "../assets/images/research/featured-article-1.jpg",
+  "imageAlt": "H&E section of a hair bulb with an eosinophilic osteocalcific deposit at its base",
   "title": "Hair Follicle Bulb Region: A Potential Nidus for the Formation of Osteoma Cutis",
   "venue": "Cutis. 2021 Jan;107(1):E31-E34",
   "year": 2021,
@@ -569,6 +573,8 @@ window.PUBLICATIONS = [
  },
  {
   "id": "clear-cell-acanthoma-a-review-of-clinical-and-histologic-variant",
+  "image": "../assets/images/research/featured-article-3.jpg",
+  "imageAlt": "H&E section of a clear cell acanthoma with sharply demarcated pale epidermal acanthosis",
   "title": "Clear Cell Acanthoma: A Review of Clinical and Histologic Variants",
   "venue": "Dermatopathology (Basel). 2020 Aug 25;7(2):26-37",
   "year": 2020,
